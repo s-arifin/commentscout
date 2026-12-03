@@ -2,6 +2,8 @@
 
 Find where a username has commented across the public web.
 
+**Live app: https://s-arifin.github.io/commentscout/**
+
 Type a username, pick the platforms you care about (or none, to search everywhere), and CommentScout:
 
 1. **Builds Google advanced searches** (`site:`, `inurl:`, exact match, time range) for each platform and opens the best one in a new tab.
