@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CommentScout: find where a username has commented</title>
+  <meta name="description" content="Build Google advanced searches to find public comments by a username across social platforms, and pull comments straight in where public APIs allow it." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="logo">Comment<span>Scout</span></h1>
+      <p class="tagline">Find where a username has commented across the public web.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="search-form" class="card" autocomplete="off" novalidate>
+      <label class="field-label" for="username">Username</label>
+      <div class="username-row">
+        <div class="input-with-prefix">
+          <span aria-hidden="true">@</span>
+          <input id="username" name="username" type="text" placeholder="e.g. spez" required spellcheck="false" />
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </div>
+      <p id="username-error" class="error" hidden>Enter a username to search for.</p>
+
+      <div class="platforms-head">
+        <span class="field-label">Where to look</span>
+        <div class="link-buttons">
+          <button type="button" class="link-btn" data-select="all">All</button>
+          <button type="button" class="link-btn" data-select="live">Live only</button>
+          <button type="button" class="link-btn" data-select="none">None</button>
+        </div>
+      </div>
+      <p class="hint">Pick nothing to search the whole web. Platforms marked <span class="live-tag">LIVE</span> also pull comments straight into this page.</p>
+      <div id="platforms" class="chips" role="group" aria-label="Platforms"></div>
+
+      <details class="advanced">
+        <summary>Advanced options</summary>
+        <div class="advanced-grid">
+          <label class="toggle">
+            <input type="checkbox" id="opt-exact" checked />
+            <span>Exact match <small>(wrap the username in quotes)</small></span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="opt-hide-profiles" checked />
+            <span>Hide profile pages <small>(comments, not bios)</small></span>
+          </label>
+          <label class="stack">
+            <span>Also containing</span>
+            <input type="text" id="opt-keywords" placeholder='e.g. "climbing" -sale' />
+          </label>
+          <label class="stack">
+            <span>Time range</span>
+            <select id="opt-time">
+              <option value="any">Any time</option>
+              <option value="d">Past 24 hours</option>
+              <option value="w">Past week</option>
+              <option value="m">Past month</option>
+              <option value="y">Past year</option>
+            </select>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="opt-open-tab" checked />
+            <span>Open Google in a new tab when I search</span>
+          </label>
+        </div>
+      </details>
+    </form>
+
+    <section id="results" hidden>
+      <div class="results-grid">
+        <section class="card" aria-labelledby="searches-title">
+          <h2 id="searches-title">Google searches</h2>
+          <p class="hint">Each link opens a Google search built for that platform. Copy a query to tweak it yourself.</p>
+          <ul id="search-list" class="search-list"></ul>
+        </section>
+
+        <section class="card" aria-labelledby="live-title">
+          <div class="live-head">
+            <h2 id="live-title">Comments found</h2>
+            <span id="live-count" class="count"></span>
+          </div>
+          <div id="live-sources" class="sources"></div>
+          <input id="live-filter" type="search" class="filter" placeholder="Filter these comments…" hidden />
+          <div id="live-feed" class="feed" aria-live="polite"></div>
+          <p id="live-empty" class="empty" hidden>
+            None of the platforms you picked can be fetched here. Pick a <span class="live-tag">LIVE</span> one, or use the Google searches.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>
+      CommentScout only reads public pages and public APIs, runs entirely in your browser and stores nothing.
+      Use it to audit your own footprint or for legitimate research, never to stalk or harass anyone.
+    </p>
+  </footer>
+
+  <template id="comment-template">
+    <article class="comment">
+      <header>
+        <span class="badge"></span>
+        <a class="where" target="_blank" rel="noopener noreferrer"></a>
+        <time></time>
+        <span class="score"></span>
+      </header>
+      <a class="context" target="_blank" rel="noopener noreferrer"></a>
+      <p class="body"></p>
+      <button type="button" class="link-btn more" hidden>Show more</button>
+      <footer>
+        <a class="open" target="_blank" rel="noopener noreferrer">Open comment ↗</a>
+      </footer>
+    </article>
+  </template>
+
+  <script src="js/platforms.js"></script>
+  <script src="js/query.js"></script>
+  <script src="js/fetchers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
